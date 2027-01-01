@@ -1,0 +1,20 @@
+#  The contact options.
+
+- type: github
+  icon: "fab fa-github"
+
+- type: linkedin
+  icon: "fab fa-linkedin"
+  url: "https://www.linkedin.com/in/%EC%84%B1%ED%98%84-%EC%9D%B4-aa230018b/"
+
+- type: portfolio
+  icon: "fas fa-globe"
+  url: "https://portfolio.kktrkkt.dev/"
+
+- type: email
+  icon: "fas fa-envelope"
+  noblank: true # open link in current tab
+
+- type: rss
+  icon: "fas fa-rss"
+  noblank: true

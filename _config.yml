@@ -1,69 +1,190 @@
-# Site configuration
-# 1. Files excluded from Jekyll builds
-# 2. Installed Gems
-# 3. Gem settings
-# 4. Jekyll settings
-# 5. Collections
-# 6. Jekyll collections settings
-# 7. Site settings
+# The Site Configuration
 
-# 1. Files excluded from Jekyll builds
-exclude:
-- README.md
-- CODE_OF_CONDUCT.md
-- CONTRIBUTING.md
-- screenshot.png
-- LICENSE
-- CNAME
-- Gemfile
-- Gemfile.lock
-- garth-jekyll-theme.gemspec
+# Import the theme
+theme: jekyll-theme-chirpy
 
-# 2. Installed Gems
-plugins:
-- jekyll-paginate
-- jekyll-feed
-- jekyll-sitemap
-- jekyll-seo-tag
+# The language of the webpage
+lang: ko-KR
 
-# 3. Gem settings
-paginate: 10 # jekyll-paginate > items per page
-paginate_path: page:num # jekyll-paginate > blog page
+# Change to your timezone
+timezone: Asia/Seoul
 
-# 4. Jekyll settings
-sass:
-  style: compressed # Style compression
-permalink: pretty  # Permalink style (/YYYY/MM/DD/page-name/)
-excerpt_separator: <!-- more --> # Marks end of excerpt in posts
+# jekyll-seo-tag settings
+# ↓ --------------------------
 
-# 5. Collections
+title: "KKTRKKT의 기술블로그"
+
+tagline: "AI 워크플로우와 데이터 정합성을 설계하는 백엔드 개발자"
+
+description: >-
+  Java/Spring Boot · Python/Django · PostgreSQL · Redis · 인프라 및 AI 하네스 트러블슈팅 기록
+
+url: "https://blog.kktrkkt.dev"
+
+github:
+  username: KKTRKKT
+
+twitter:
+  username:
+
+social:
+  name: "이성현 (KKTRKKT)"
+  email: paulhana6006@gmail.com
+  fediverse_handle:
+  links:
+    - https://github.com/KKTRKKT
+    - https://portfolio.kktrkkt.dev/
+    - https://www.linkedin.com/in/%EC%84%B1%ED%98%84-%EC%9D%B4-aa230018b/
+
+# Site Verification Settings
+webmaster_verifications:
+  google: ePxuMTKmRjFYQoV7UtruYNn4Pmgav_5h1rDmdReZPz8
+  bing:
+  alexa:
+  yandex:
+  baidu:
+  facebook:
+
+# ↑ --------------------------
+# The end of `jekyll-seo-tag` settings
+
+# Web Analytics Settings
+analytics:
+  google:
+    id: G-TT1RGJP8BK
+  goatcounter:
+    id:
+  umami:
+    id:
+    domain:
+  matomo:
+    id:
+    domain:
+  cloudflare:
+    id:
+  fathom:
+    id:
+
+# Page views settings
+pageviews:
+  provider:
+
+# Prefer color scheme setting (empty = follow system + toggle button)
+theme_mode:
+
+cdn:
+
+avatar: "https://avatars.githubusercontent.com/u/27849375?v=4"
+
+social_preview_image:
+
+toc: true
+
+actions:
+  edit_post:
+    enabled: false
+    url: ""
+    static_url: false
+
+comments:
+  provider:
+  disqus:
+    shortname:
+  utterances:
+    repo:
+    issue_term:
+  giscus:
+    repo:
+    repo_id:
+    category:
+    category_id:
+    mapping:
+    strict:
+    input_position:
+    lang:
+    reactions_enabled:
+
+assets:
+  self_host:
+    enabled:
+    env:
+
+pwa:
+  enabled: true
+  cache:
+    enabled: true
+    deny_paths:
+
+paginate: 10
+
+baseurl: ""
+
+# ------------ The following options are not recommended to be modified ------------------
+
+kramdown:
+  footnote_backlink: "&#8617;&#xfe0e;"
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: highlight
+    span:
+      line_numbers: false
+    block:
+      line_numbers: true
+      start_line: 1
+
 collections:
-  posts:
-    title: Posts # Needed for Siteleaf
+  tabs:
     output: true
-    description: "" # The post list page content
+    sort_by: order
 
-# 6. Jekyll collections settings
 defaults:
-  -
-    scope:
-      path: ""
-      type: pages
-    values:
-      layout: page # Default layout
-  -
-    scope:
+  - scope:
       path: ""
       type: posts
     values:
-      layout: post # Default layout
+      layout: post
+      comments: true
+      toc: true
+      permalink: /posts/:title/
+  - scope:
+      path: _drafts
+    values:
+      comments: false
+  - scope:
+      path: ""
+      type: tabs
+    values:
+      layout: page
+      permalink: /:title/
 
-# 7. Site settings
-encoding: utf-8 # Make sure the encoding is right
-title: "KKTRKKT의 기술블로그" # Site name or title
-logo: "/assets/logo.svg" # Site logo
-# favicon: "/favicon.ico" # Uncomment to add custom favicon, or leave as is to use site logo
-description: "들어와주셔서 감사합니다 _ _" # Site description and default description
-url: "https://kktrkkt.github.io" # Site url
-baseurl: ""
-lang: ko_KR
+sass:
+  style: compressed
+
+compress_html:
+  clippings: all
+  comments: all
+  endings: all
+  profile: false
+  blanklines: false
+  ignore:
+    envs: [development]
+
+exclude:
+  - "*.gem"
+  - "*.gemspec"
+  - docs
+  - tools
+  - README.md
+  - LICENSE
+  - purgecss.js
+  - "*.config.js"
+  - "package*.json"
+
+jekyll-archives:
+  enabled: [categories, tags]
+  layouts:
+    category: category
+    tag: tag
+  permalinks:
+    tag: /tags/:name/
+    category: /categories/:name/
