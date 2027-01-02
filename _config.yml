@@ -14,10 +14,10 @@ timezone: Asia/Seoul
 
 title: "KKTRKKT의 기술블로그"
 
-tagline: "AI 워크플로우와 데이터 정합성을 설계하는 백엔드 개발자"
+tagline: "백엔드 개발 기록"
 
 description: >-
-  Java/Spring Boot · Python/Django · PostgreSQL · Redis · 인프라 및 AI 하네스 트러블슈팅 기록
+  Java, Spring Boot, Python, Django, PostgreSQL, Redis 등 백엔드 개발과 트러블슈팅을 기록하는 기술 블로그입니다.
 
 url: "https://blog.kktrkkt.dev"
 
